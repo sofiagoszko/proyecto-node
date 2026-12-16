@@ -24,6 +24,7 @@ proyecto-node/
     │   ├── auth.middleware.js
     │   ├── error.middleware.js
     │   ├── error404.middleware.js
+    │   ├── validate.middleware.js
     │   ├── validateId.js
     │   ├── validateLogin.js
     │   ├── validateProduct.js
@@ -37,6 +38,7 @@ proyecto-node/
     ├── seeders/
     │   └── productos.seeder.js
     └── utils/
+        ├── AppError.js
         └── token.generator.js
 ```
 
@@ -163,6 +165,20 @@ La contraseña debe tener mínimo 8 caracteres, con al menos una mayúscula, una
 | PUT | `/api/products/:id` | Modifica un producto existente | Sí |
 | DELETE | `/api/products/:id` | Elimina un producto | Sí |
 
+
+---
+
+### Errores
+
+Todos los errores tienen el mismo formato. `errors` aparece solo cuando fallan las validaciones:
+
+```json
+{
+  "ok": false,
+  "msg": "Datos inválidos",
+  "errors": [{ "path": "price", "msg": "El precio debe ser un número mayor a 0" }]
+}
+```
 
 ---
 
