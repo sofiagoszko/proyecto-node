@@ -2,9 +2,6 @@
 
 API REST con Express y Firebase Firestore para gestión de productos con autenticación JWT.
 
-- **Alumna:** Sofia Lara Goszko
-- **Comisión:** 26134
-
 ---
 
 ## Estructura del proyecto
@@ -13,9 +10,12 @@ API REST con Express y Firebase Firestore para gestión de productos con autenti
 proyecto-node/
 ├── index.js
 ├── .env.example
+├── firestore.rules
 ├── package.json
 └── src/
     ├── config/
+    │   ├── constants.js
+    │   ├── env.js
     │   └── firebase.js
     ├── controllers/
     │   ├── auth.controller.js
@@ -47,7 +47,7 @@ proyecto-node/
 | Librería | Versión |
 |---|---|
 | express | ^5.2.1 |
-| firebase | ^12.15.0 |
+| firebase-admin | ^14.7.0 |
 | jsonwebtoken | ^9.0.3 |
 | bcrypt | ^6.0.0 |
 | express-validator | ^7.3.2 |
@@ -59,7 +59,7 @@ proyecto-node/
 
 ## Requisitos previos
 
-- Node.js v18 o superior
+- Node.js v22 o superior
 - Una cuenta en Firebase con un proyecto creado y Firestore habilitado
 
 ---
@@ -74,16 +74,7 @@ npm install
 
 **2. Crear el archivo `.env` en la raíz del proyecto**
 
-```
-API_KEY=
-AUTH_DOMAIN=
-PROJECT_ID=
-STORAGE_BUCKET=
-MESSAGING_SENDER_ID=
-APP_ID=
-JWT_SECRET=
-PORT=3000
-```
+Copiar `.env.example` como `.env` y completar los valores. Las credenciales salen de Firebase: *Configuración del proyecto > Cuentas de servicio > Generar nueva clave privada*.
 
 ---
 
@@ -96,7 +87,7 @@ npm start
 # Desarrollo (con hot reload)
 npm run dev
 
-# Cargar productos de ejemplo en Firestore (solo una vez)
+# Cargar productos de ejemplo en Firestore (se puede repetir: no duplica)
 npm run seed
 ```
 
