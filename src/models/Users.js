@@ -1,12 +1,11 @@
 import db from '../config/firebase.js';
-import { collection, addDoc, getDocs, query, where} from 'firebase/firestore';
+import { COLLECTIONS } from '../config/constants.js';
 
-const usersCollection = collection(db, 'users');
+const usersCollection = db.collection(COLLECTIONS.USERS);
 
 export const findUserByEmailModel = async (email) => {
     try {
-        const q = query(usersCollection, where('email', '==', email));
-        const snapshot = await getDocs(q);
+        const snapshot = await usersCollection.where('email', '==', email).limit(1).get();
 
         if(!snapshot.empty){
             const doc = snapshot.docs[0];
@@ -26,7 +25,7 @@ export const findUserByEmailModel = async (email) => {
 
 export const createUserModel = async (name, email, passHash) => {
     try {
-        const userRef = await addDoc(usersCollection, { name, email, password: passHash });
+        const userRef = await usersCollection.add({ name, email, password: passHash });
 
         return {
             id: userRef.id,

@@ -1,11 +1,11 @@
 import db from '../config/firebase.js';
-import { collection, getDocs, getDoc, doc, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
+import { COLLECTIONS } from '../config/constants.js';
 
-const productsCollection = collection(db, 'products');
+const productsCollection = db.collection(COLLECTIONS.PRODUCTS);
 
 export const getProductsModel = async () => {
     try {
-        const snapshot = await getDocs(productsCollection);
+        const snapshot = await productsCollection.get();
         const products = [];
         snapshot.forEach(doc => {
             products.push({ id: doc.id, ...doc.data() });
@@ -19,10 +19,10 @@ export const getProductsModel = async () => {
 
 export const getProductByIdModel = async (id) => {
     try {
-        const productRef = doc(productsCollection, id);
-        const snapshot = await getDoc(productRef);
+        const productRef = productsCollection.doc(id);
+        const snapshot = await productRef.get();
 
-        if(!snapshot.exists()){
+        if(!snapshot.exists){
             return null;
         }
 
@@ -38,7 +38,7 @@ export const getProductByIdModel = async (id) => {
 
 export const createProductModel = async (newProduct) => {
     try {
-        const productRef = await addDoc(productsCollection, newProduct);
+        const productRef = await productsCollection.add(newProduct);
 
         return {
             id: productRef.id,
@@ -52,10 +52,10 @@ export const createProductModel = async (newProduct) => {
 
 export const deleteProductModel = async (id) => {
     try {
-        const productRef = doc(productsCollection, id);
-        const snapshot = await getDoc(productRef);
+        const productRef = productsCollection.doc(id);
+        const snapshot = await productRef.get();
 
-        if(!snapshot.exists()){
+        if(!snapshot.exists){
             return null;
         }
 
@@ -64,7 +64,7 @@ export const deleteProductModel = async (id) => {
             ...snapshot.data(),
         }
 
-        await deleteDoc(productRef);
+        await productRef.delete();
 
         return product;
     } catch (e) {
@@ -75,16 +75,16 @@ export const deleteProductModel = async (id) => {
 
 export const updateProductModel = async (id, updateProduct) => {
     try {
-        const productRef = doc(productsCollection, id);
-        const snapshot = await getDoc(productRef);
+        const productRef = productsCollection.doc(id);
+        const snapshot = await productRef.get();
 
-        if(!snapshot.exists()){
+        if(!snapshot.exists){
             return null;
         }
 
-        await updateDoc(productRef, updateProduct)
+        await productRef.update(updateProduct);
 
-        const updated = await getDoc(productRef);
+        const updated = await productRef.get();
         return {
             id: updated.id,
             ...updated.data(),

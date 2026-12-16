@@ -1,6 +1,7 @@
 import { createUserModel, findUserByEmailModel } from '../models/Users.js';
 import { generateToken } from '../utils/token.generator.js';
 import bcrypt from 'bcrypt';
+import { BCRYPT_ROUNDS } from '../config/constants.js';
 
 export const login = async (req, res, next) => {
     try{
@@ -29,7 +30,7 @@ export const register = async (req, res, next) => {
     try{
         const { name, email, password } = req.body;
 
-        const passHash = await bcrypt.hash(password, 10);
+        const passHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
         const user = await createUserModel(name, email, passHash);
 
         res.status(201).json({

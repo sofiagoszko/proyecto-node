@@ -1,18 +1,14 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import dotenv from "dotenv";
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import { env } from './env.js';
 
-dotenv.config();
-const firebaseConfig = {
-    apiKey: process.env.API_KEY,
-    authDomain: process.env.AUTH_DOMAIN,
-    projectId: process.env.PROJECT_ID,
-    storageBucket: process.env.STORAGE_BUCKET,
-    messagingSenderId: process.env.MESSAGING_SENDER_ID,
-    appId: process.env.APP_ID,
-};
+const { useEmulator, projectId, clientEmail, privateKey } = env.firebase;
 
-const app = initializeApp(firebaseConfig);
+const app = initializeApp(
+    useEmulator
+        ? { projectId }
+        : { credential: cert({ projectId, clientEmail, privateKey }) }
+);
 
 const db = getFirestore(app);
 
