@@ -2,17 +2,16 @@ import { Router } from 'express';
 import { getProducts, getProductById, createProduct, deleteProduct, updateProduct } from '../controllers/products.controller.js';
 import { validateProduct } from '../middlewares/validateProduct.js';
 import { validateId } from '../middlewares/validateId.js';
-import { authentication } from '../middlewares/auth.middleware.js'
+import { authentication, authorize } from '../middlewares/auth.middleware.js';
+import { ROLES } from '../config/constants.js';
 
 const router = Router();
+const adminOnly = [authentication, authorize(ROLES.ADMIN)];
 
 router.get('/', getProducts);
 router.get('/:id', validateId, getProductById);
-router.post("/", authentication, validateProduct, createProduct);
-router.delete('/:id', authentication, validateId, deleteProduct);
-router.put('/:id', authentication, validateId, validateProduct, updateProduct);
-
-
-
+router.post('/', adminOnly, validateProduct, createProduct);
+router.delete('/:id', adminOnly, validateId, deleteProduct);
+router.put('/:id', adminOnly, validateId, validateProduct, updateProduct);
 
 export default router;

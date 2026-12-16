@@ -6,6 +6,7 @@
     "start": "node index.js",
     "dev": "node --watch index.js",
     "seed": "node src/seeders/productos.seeder.js",
+    "make-admin": "node src/scripts/makeAdmin.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -21,6 +22,7 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
     "express-validator": "^7.3.2",
     "firebase-admin": "^14.7.0",
     "helmet": "^8.2.0",

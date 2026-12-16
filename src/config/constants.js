@@ -17,3 +17,20 @@ export const PRODUCT_TITLE_MAX_LENGTH = 50;
 export const PRODUCT_DESCRIPTION_MAX_LENGTH = 100;
 
 export const DOCUMENT_ID_PATTERN = /^(?!__.*__$)[A-Za-z0-9_-]{1,128}$/;
+
+export const ROLES = {
+    USER: 'user',
+    ADMIN: 'admin',
+};
+
+export const JWT_ALGORITHM = 'HS256';
+
+export const BODY_SIZE_LIMIT = '10kb';
+
+const TEN_MINUTES_MS = 10 * 60 * 1000;
+
+// Cantidad máxima de requests por IP en cada ventana de tiempo
+export const RATE_LIMITS = {
+    API: { windowMs: TEN_MINUTES_MS, limit: 300 },
+    AUTH: { windowMs: TEN_MINUTES_MS, limit: 10 },
+};

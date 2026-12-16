@@ -15,8 +15,20 @@ if (missing.length > 0) {
     throw new Error(`Faltan variables de entorno: ${missing.join(', ')}. Revisá .env.example`);
 }
 
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
+if (!Number.isInteger(trustProxyHops) || trustProxyHops < 0) {
+    throw new Error('TRUST_PROXY_HOPS debe ser un entero mayor o igual a 0');
+}
+
+const corsOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
 export const env = {
     port: process.env.PORT || DEFAULT_PORT,
+    corsOrigins,
+    trustProxyHops,
     jwtSecret: process.env.JWT_SECRET,
     firebase: {
         useEmulator,

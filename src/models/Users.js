@@ -1,5 +1,5 @@
 import db from '../config/firebase.js';
-import { COLLECTIONS } from '../config/constants.js';
+import { COLLECTIONS, ROLES } from '../config/constants.js';
 
 const usersCollection = db.collection(COLLECTIONS.USERS);
 
@@ -13,8 +13,8 @@ export const findUserByEmailModel = async (email) => {
     }
 
     const [doc] = snapshot.docs;
-    const { password } = doc.data();
-    return { id: doc.id, email, password };
+    const { password, role = ROLES.USER } = doc.data();
+    return { id: doc.id, email, password, role };
 };
 
 export const createUserModel = (name, email, passHash) => db.runTransaction(async (transaction) => {
@@ -25,6 +25,17 @@ export const createUserModel = (name, email, passHash) => db.runTransaction(asyn
     }
 
     const userRef = usersCollection.doc();
-    transaction.create(userRef, { name, email, password: passHash });
+    transaction.create(userRef, { name, email, password: passHash, role: ROLES.USER });
     return { id: userRef.id, email };
 });
+
+export const setUserRoleModel = async (email, role) => {
+    const user = await findUserByEmailModel(email);
+
+    if (!user) {
+        return false;
+    }
+
+    await usersCollection.doc(user.id).update({ role });
+    return true;
+};

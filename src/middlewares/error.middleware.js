@@ -6,6 +6,7 @@ const errorMessages = {
     403: 'Forbidden: acceso no autorizado',
     404: 'Not Found: recurso no encontrado',
     413: 'Payload Too Large: el contenido enviado es demasiado grande',
+    429: 'Too Many Requests: demasiados intentos, probá de nuevo más tarde',
     500: 'Internal Server Error: fallo en servidor',
 };
 
