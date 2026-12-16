@@ -20,6 +20,8 @@ proyecto-node/
     ├── controllers/
     │   ├── auth.controller.js
     │   └── products.controller.js
+    ├── docs/
+    │   └── openapi.js
     ├── middlewares/
     │   ├── auth.middleware.js
     │   ├── error.middleware.js
@@ -28,6 +30,7 @@ proyecto-node/
     │   ├── validate.middleware.js
     │   ├── validateId.js
     │   ├── validateLogin.js
+    │   ├── validatePagination.js
     │   ├── validateProduct.js
     │   └── validateRegister.js
     ├── models/
@@ -60,6 +63,7 @@ proyecto-node/
 | cors | ^2.8.6 |
 | helmet | ^8.2.0 |
 | express-rate-limit | ^8.7.6 |
+| swagger-ui-express | ^5.0.1 |
 
 ---
 
@@ -117,11 +121,13 @@ El token se obtiene haciendo login luego de registrarse. Todos los usuarios se c
 - `401`: falta el token, es inválido o venció.
 - `403`: el token es válido, pero el usuario no es admin.
 
-**Límite de requests por IP, cada 15 minutos:** 10 en `/api/auth` y 300 en toda la API. Al superarlo se responde `429`.
+**Límite de requests por IP, cada 10 minutos:** 10 en `/api/auth` y 300 en toda la API. Al superarlo se responde `429`.
 
 ---
 
 ## Endpoints
+
+La documentación interactiva (Swagger) está en `/api/docs`. `GET /health` indica si la API está en línea.
 
 ### Autenticación
 
@@ -171,12 +177,19 @@ La contraseña debe tener mínimo 8 caracteres, con al menos una mayúscula, una
 
 | Método | Ruta | Descripción | Auth |
 |---|---|---|---|
-| GET | `/api/products` | Obtiene todos los productos | No |
+| GET | `/api/products` | Lista productos por páginas | No |
 | GET | `/api/products/:id` | Obtiene un producto por ID | No |
 | POST | `/api/products` | Crea un nuevo producto | Admin |
 | PUT | `/api/products/:id` | Modifica un producto existente | Admin |
 | DELETE | `/api/products/:id` | Elimina un producto | Admin |
 
+
+---
+
+**Paginación:** `GET /api/products?limit=20&cursor=<nextCursor>`
+
+- `limit`: productos por página. Por defecto 20, máximo 100.
+- `cursor`: el `nextCursor` de la respuesta anterior. Cuando `nextCursor` es `null`, no hay más páginas.
 
 ---
 
