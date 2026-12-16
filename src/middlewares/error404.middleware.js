@@ -1,7 +1,5 @@
-export const error404 = (req, res, next) => {
-    res.status(404).json({
-        ok: false,
-        msg: 'Ruta no encontrada'
-    });
-};
+import { AppError } from '../utils/AppError.js';
 
+export const error404 = (req, res, next) => {
+    next(new AppError(404, 'Ruta no encontrada'));
+};

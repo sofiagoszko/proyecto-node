@@ -1,24 +1,20 @@
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
+import { AppError } from '../utils/AppError.js';
 
 export const authentication = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        const err = new Error();
-        err.status = 401;
-        return next(err);
+        throw new AppError(401);
     }
 
     const token = authHeader.split(' ')[1];
 
     try {
-        const decoded = jwt.verify(token, env.jwtSecret);
-        req.user = decoded;
-        next();
-    } catch (e) {
-        const err = new Error();
-        err.status = 403;
-        return next(err);
+        req.user = jwt.verify(token, env.jwtSecret);
+    } catch {
+        throw new AppError(403);
     }
+    next();
 };

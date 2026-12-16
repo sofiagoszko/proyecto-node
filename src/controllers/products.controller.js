@@ -1,94 +1,53 @@
 import {
-  getProductsModel,
-  getProductByIdModel,
-  createProductModel,
-  deleteProductModel,
-  updateProductModel
-} from '../models/Product.js'
+    getProductsModel,
+    getProductByIdModel,
+    createProductModel,
+    deleteProductModel,
+    updateProductModel,
+} from '../models/Product.js';
+import { AppError } from '../utils/AppError.js';
 
-export const getProducts = async (req, res, next) => {
-  try {
+export const getProducts = async (req, res) => {
     const products = await getProductsModel();
-    const msg = products.length === 0 ? 'No hay productos cargados aun' : 'Aqui está la lista de productos disponibles';
+    const message = products.length === 0
+        ? 'No hay productos cargados aun'
+        : 'Acá está la lista de productos disponibles';
 
-    res.status(200).json({
-      message: msg,
-      products: products
-    });
-  } catch (e) {
-    next(e);
-  }
-}
+    res.status(200).json({ message, products });
+};
 
-export const getProductById = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const product = await getProductByIdModel(id);
+export const getProductById = async (req, res) => {
+    const product = await getProductByIdModel(req.params.id);
 
-    if(!product){
-      const err = new Error();
-      err.status = 404;
-      return next(err);
+    if (!product) {
+        throw new AppError(404);
     }
 
-    res.status(200).json({
-      message: 'Información del producto solicitado',
-      product: product
-    });
-  } catch (e) {
-    next(e);
-  }
-}
+    res.status(200).json({ message: 'Información del producto solicitado', product });
+};
 
-export const createProduct = async (req, res, next) => {
-  try {
-    const newProduct = await createProductModel(req.body);
+export const createProduct = async (req, res) => {
+    const product = await createProductModel(req.body);
 
-    res.status(201).json({
-      message: 'Producto creado con éxito',
-      product: newProduct
-    });
-  } catch (e) {
-    next(e);
-  }
-}
+    res.status(201).json({ message: 'Producto creado con éxito', product });
+};
 
-export const deleteProduct = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const product = await deleteProductModel(id);
+export const deleteProduct = async (req, res) => {
+    const product = await deleteProductModel(req.params.id);
 
-    if(!product){
-      const err = new Error();
-      err.status = 404;
-      return next(err);
+    if (!product) {
+        throw new AppError(404);
     }
 
-    res.status(200).json({
-      message: 'Producto eliminado con éxito',
-      product: product
-    });
-  } catch (e) {
-    next(e);
-  }
-}
+    res.status(200).json({ message: 'Producto eliminado con éxito', product });
+};
 
-export const updateProduct = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const product = await updateProductModel(id, req.body);
+export const updateProduct = async (req, res) => {
+    const product = await updateProductModel(req.params.id, req.body);
 
-    if(!product){
-      const err = new Error();
-      err.status = 404;
-      return next(err);
+    if (!product) {
+        throw new AppError(404);
     }
 
-    res.status(200).json({
-      message: 'Producto modificado con éxito',
-      product: product
-    });
-  } catch (e) {
-    next(e);
-  }
-}
+    res.status(200).json({ message: 'Producto modificado con éxito', product });
+};
