@@ -24,6 +24,7 @@ proyecto-node/
     │   ├── auth.middleware.js
     │   ├── error.middleware.js
     │   ├── error404.middleware.js
+    │   ├── rateLimit.middleware.js
     │   ├── validate.middleware.js
     │   ├── validateId.js
     │   ├── validateLogin.js
@@ -35,6 +36,8 @@ proyecto-node/
     ├── routes/
     │   ├── auth.routes.js
     │   └── products.routes.js
+    ├── scripts/
+    │   └── makeAdmin.js
     ├── seeders/
     │   └── productos.seeder.js
     └── utils/
@@ -56,6 +59,7 @@ proyecto-node/
 | dotenv | ^17.4.2 |
 | cors | ^2.8.6 |
 | helmet | ^8.2.0 |
+| express-rate-limit | ^8.7.6 |
 
 ---
 
@@ -91,6 +95,9 @@ npm run dev
 
 # Cargar productos de ejemplo en Firestore (se puede repetir: no duplica)
 npm run seed
+
+# Dar rol de admin a un usuario ya registrado
+npm run make-admin usuario@email.com
 ```
 
 La API queda disponible en `http://localhost:3000`.
@@ -99,13 +106,18 @@ La API queda disponible en `http://localhost:3000`.
 
 ## Autenticación
 
-Los usuarios se registran y loguean contra la colección `users` de Firestore (passwords hasheados con bcrypt). Los endpoints de escritura de productos (POST, PUT, DELETE) requieren un token JWT en el header:
+Los usuarios se registran y loguean contra la colección `users` de Firestore (passwords hasheados con bcrypt). Los endpoints de escritura de productos (POST, PUT, DELETE) requieren **rol `admin`** y un token JWT en el header:
 
 ```
 Authorization: Bearer <token>
 ```
 
-El token se obtiene haciendo login luego de registrarse.
+El token se obtiene haciendo login luego de registrarse. Todos los usuarios se crean con rol `user`; el rol `admin` solo se asigna con `npm run make-admin`. El rol viaja en el token, así que un cambio de rol se aplica al volver a iniciar sesión.
+
+- `401`: falta el token, es inválido o venció.
+- `403`: el token es válido, pero el usuario no es admin.
+
+**Límite de requests por IP, cada 15 minutos:** 10 en `/api/auth` y 300 en toda la API. Al superarlo se responde `429`.
 
 ---
 
@@ -161,9 +173,9 @@ La contraseña debe tener mínimo 8 caracteres, con al menos una mayúscula, una
 |---|---|---|---|
 | GET | `/api/products` | Obtiene todos los productos | No |
 | GET | `/api/products/:id` | Obtiene un producto por ID | No |
-| POST | `/api/products` | Crea un nuevo producto | Sí |
-| PUT | `/api/products/:id` | Modifica un producto existente | Sí |
-| DELETE | `/api/products/:id` | Elimina un producto | Sí |
+| POST | `/api/products` | Crea un nuevo producto | Admin |
+| PUT | `/api/products/:id` | Modifica un producto existente | Admin |
+| DELETE | `/api/products/:id` | Elimina un producto | Admin |
 
 
 ---
