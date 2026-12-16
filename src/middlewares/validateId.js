@@ -1,16 +1,10 @@
-import { param, validationResult } from 'express-validator';
+import { param } from 'express-validator';
+import { DOCUMENT_ID_PATTERN } from '../config/constants.js';
+import { checkValidation } from './validate.middleware.js';
 
 export const validateId = [
     param('id')
-        .isString().withMessage('El ID debe ser un string')
-        .trim()
-        .notEmpty().withMessage('El ID no puede estar vacío'),
+        .matches(DOCUMENT_ID_PATTERN).withMessage('El ID no tiene un formato válido'),
 
-    (req, res, next) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
-        next();
-    }
+    checkValidation,
 ];

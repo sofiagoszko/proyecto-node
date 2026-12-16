@@ -3,36 +3,28 @@ import { COLLECTIONS } from '../config/constants.js';
 
 const usersCollection = db.collection(COLLECTIONS.USERS);
 
-export const findUserByEmailModel = async (email) => {
-    try {
-        const snapshot = await usersCollection.where('email', '==', email).limit(1).get();
+const queryByEmail = (email) => usersCollection.where('email', '==', email).limit(1);
 
-        if(!snapshot.empty){
-            const doc = snapshot.docs[0];
-            return {
-                id: doc.id,
-                email: doc.data().email,
-                password: doc.data().password,
-            };
-        }else{
-            return null;
-        }
-    } catch (e) {
-        console.error('Error al obtener el usuario: ', e);
-        throw e;
+export const findUserByEmailModel = async (email) => {
+    const snapshot = await queryByEmail(email).get();
+
+    if (snapshot.empty) {
+        return null;
     }
+
+    const [doc] = snapshot.docs;
+    const { password } = doc.data();
+    return { id: doc.id, email, password };
 };
 
-export const createUserModel = async (name, email, passHash) => {
-    try {
-        const userRef = await usersCollection.add({ name, email, password: passHash });
+export const createUserModel = (name, email, passHash) => db.runTransaction(async (transaction) => {
+    const existing = await transaction.get(queryByEmail(email));
 
-        return {
-            id: userRef.id,
-            email: email
-        };
-    } catch (e) {
-        console.error('Error al crear el usuario: ', e);
-        throw e;
+    if (!existing.empty) {
+        return null;
     }
-}
+
+    const userRef = usersCollection.doc();
+    transaction.create(userRef, { name, email, password: passHash });
+    return { id: userRef.id, email };
+});
