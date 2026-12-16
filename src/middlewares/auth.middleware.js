@@ -20,9 +20,11 @@ export const authentication = (req, res, next) => {
     next();
 };
 
-export const authorize = (...allowedRoles) => (req, res, next) => {
-    if (!allowedRoles.includes(req.user?.role)) {
-        throw new AppError(403);
-    }
-    next();
-};
+export const authorize =
+    (...allowedRoles) =>
+    (req, res, next) => {
+        if (!allowedRoles.includes(req.user?.role)) {
+            throw new AppError(403);
+        }
+        next();
+    };

@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { getProducts, getProductById, createProduct, deleteProduct, updateProduct } from '../controllers/products.controller.js';
+import {
+    getProducts,
+    getProductById,
+    createProduct,
+    deleteProduct,
+    updateProduct,
+} from '../controllers/products.controller.js';
 import { validateProduct } from '../middlewares/validateProduct.js';
 import { validatePagination } from '../middlewares/validatePagination.js';
 import { validateId } from '../middlewares/validateId.js';

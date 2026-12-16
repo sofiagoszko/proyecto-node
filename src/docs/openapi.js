@@ -211,7 +211,11 @@ export const openapi = {
                 type: 'object',
                 required: ['title', 'description', 'price', 'stock'],
                 properties: {
-                    title: { type: 'string', maxLength: PRODUCT_TITLE_MAX_LENGTH, example: 'Teclado Mecánico' },
+                    title: {
+                        type: 'string',
+                        maxLength: PRODUCT_TITLE_MAX_LENGTH,
+                        example: 'Teclado Mecánico',
+                    },
                     description: {
                         type: 'string',
                         maxLength: PRODUCT_DESCRIPTION_MAX_LENGTH,

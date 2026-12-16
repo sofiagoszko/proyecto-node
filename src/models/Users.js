@@ -17,17 +17,18 @@ export const findUserByEmailModel = async (email) => {
     return { id: doc.id, email, password, role };
 };
 
-export const createUserModel = (name, email, passHash) => db.runTransaction(async (transaction) => {
-    const existing = await transaction.get(queryByEmail(email));
+export const createUserModel = (name, email, passHash) =>
+    db.runTransaction(async (transaction) => {
+        const existing = await transaction.get(queryByEmail(email));
 
-    if (!existing.empty) {
-        return null;
-    }
+        if (!existing.empty) {
+            return null;
+        }
 
-    const userRef = usersCollection.doc();
-    transaction.create(userRef, { name, email, password: passHash, role: ROLES.USER });
-    return { id: userRef.id, email };
-});
+        const userRef = usersCollection.doc();
+        transaction.create(userRef, { name, email, password: passHash, role: ROLES.USER });
+        return { id: userRef.id, email };
+    });
 
 export const setUserRoleModel = async (email, role) => {
     const user = await findUserByEmailModel(email);

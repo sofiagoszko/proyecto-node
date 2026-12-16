@@ -9,9 +9,10 @@ import { AppError } from '../utils/AppError.js';
 
 export const getProducts = async (req, res) => {
     const { products, nextCursor } = await getProductsModel(req.pagination);
-    const message = products.length === 0
-        ? 'No hay productos para mostrar'
-        : 'Acá está la lista de productos disponibles';
+    const message =
+        products.length === 0
+            ? 'No hay productos para mostrar'
+            : 'Acá está la lista de productos disponibles';
 
     res.status(200).json({ message, products, nextCursor });
 };

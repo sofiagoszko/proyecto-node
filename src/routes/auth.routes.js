@@ -10,4 +10,3 @@ router.post('/register', authLimiter, validateRegister, register);
 router.post('/login', authLimiter, validateLogin, login);
 
 export default router;
-

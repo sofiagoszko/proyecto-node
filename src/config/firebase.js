@@ -5,9 +5,7 @@ import { env } from './env.js';
 const { useEmulator, projectId, clientEmail, privateKey } = env.firebase;
 
 const app = initializeApp(
-    useEmulator
-        ? { projectId }
-        : { credential: cert({ projectId, clientEmail, privateKey }) }
+    useEmulator ? { projectId } : { credential: cert({ projectId, clientEmail, privateKey }) },
 );
 
 const db = getFirestore(app);

@@ -29,26 +29,28 @@ export const createProductModel = async (newProduct) => {
     return { ...newProduct, id: productRef.id };
 };
 
-export const deleteProductModel = (id) => db.runTransaction(async (transaction) => {
-    const productRef = productsCollection.doc(id);
-    const snapshot = await transaction.get(productRef);
+export const deleteProductModel = (id) =>
+    db.runTransaction(async (transaction) => {
+        const productRef = productsCollection.doc(id);
+        const snapshot = await transaction.get(productRef);
 
-    if (!snapshot.exists) {
-        return null;
-    }
+        if (!snapshot.exists) {
+            return null;
+        }
 
-    transaction.delete(productRef);
-    return toProduct(snapshot);
-});
+        transaction.delete(productRef);
+        return toProduct(snapshot);
+    });
 
-export const updateProductModel = (id, changes) => db.runTransaction(async (transaction) => {
-    const productRef = productsCollection.doc(id);
-    const snapshot = await transaction.get(productRef);
+export const updateProductModel = (id, changes) =>
+    db.runTransaction(async (transaction) => {
+        const productRef = productsCollection.doc(id);
+        const snapshot = await transaction.get(productRef);
 
-    if (!snapshot.exists) {
-        return null;
-    }
+        if (!snapshot.exists) {
+            return null;
+        }
 
-    transaction.update(productRef, changes);
-    return { ...toProduct(snapshot), ...changes, id };
-});
+        transaction.update(productRef, changes);
+        return { ...toProduct(snapshot), ...changes, id };
+    });
