@@ -1,5 +1,3 @@
-// Rutas de productos
-
 import { Router } from 'express';
 import { getProducts, getProductById, createProduct, deleteProduct, updateProduct } from '../controllers/products.controller.js';
 import { validateProduct } from '../middlewares/validateProduct.js';
