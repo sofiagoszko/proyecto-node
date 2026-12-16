@@ -1,27 +1,40 @@
 {
-  "name": "node_entrega",
+  "name": "api-rest-productos",
   "version": "1.0.0",
+  "private": true,
+  "description": "API REST de productos con autenticación JWT y roles, hecha con Express y Firestore",
+  "keywords": [
+    "api-rest",
+    "express",
+    "nodejs",
+    "firestore",
+    "jwt",
+    "swagger"
+  ],
+  "author": "Sofia Goszko",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sofiagoszko/proyecto-node.git"
+  },
+  "homepage": "https://proyecto-node-26134-slg.onrender.com/api/docs",
+  "type": "module",
   "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
     "seed": "node src/seeders/productos.seeder.js",
     "make-admin": "node src/scripts/makeAdmin.js",
-    "test": "vitest run",
-    "test:unit": "vitest run tests/unit",
-    "test:integration": "vitest run tests/integration",
+    "test": "node tests/run.js run",
+    "test:unit": "node tests/run.js run tests/unit",
+    "test:integration": "node tests/run.js run tests/integration",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "Sofia Lara Goszko - C26134",
-  "license": "MIT",
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "description": "",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",

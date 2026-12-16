@@ -1,9 +1,6 @@
-import { realpathSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-    // En Windows la terminal puede abrir el proyecto como c:\\ y Vitest falla si no es C:\\
-    root: realpathSync.native('.'),
     test: {
         include: ['tests/**/*.test.js'],
         setupFiles: ['tests/setup.js'],
