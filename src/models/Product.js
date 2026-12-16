@@ -1,3 +1,4 @@
+import { FieldPath } from 'firebase-admin/firestore';
 import db from '../config/firebase.js';
 import { COLLECTIONS } from '../config/constants.js';
 
@@ -5,9 +6,17 @@ const productsCollection = db.collection(COLLECTIONS.PRODUCTS);
 
 const toProduct = (snapshot) => ({ ...snapshot.data(), id: snapshot.id });
 
-export const getProductsModel = async () => {
-    const snapshot = await productsCollection.get();
-    return snapshot.docs.map(toProduct);
+export const getProductsModel = async ({ limit, cursor }) => {
+    let query = productsCollection.orderBy(FieldPath.documentId()).limit(limit + 1);
+    if (cursor) {
+        query = query.startAfter(cursor);
+    }
+
+    const { docs } = await query.get();
+    const products = docs.slice(0, limit).map(toProduct);
+    const hasMore = docs.length > limit;
+
+    return { products, nextCursor: hasMore ? products.at(-1).id : null };
 };
 
 export const getProductByIdModel = async (id) => {

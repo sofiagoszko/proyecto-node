@@ -34,3 +34,6 @@ export const RATE_LIMITS = {
     API: { windowMs: TEN_MINUTES_MS, limit: 300 },
     AUTH: { windowMs: TEN_MINUTES_MS, limit: 10 },
 };
+
+export const PAGE_SIZE_DEFAULT = 20;
+export const PAGE_SIZE_MAX = 100;
