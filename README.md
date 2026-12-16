@@ -1,5 +1,7 @@
 # API REST de Productos
 
+[![CI](https://github.com/sofiagoszko/proyecto-node/actions/workflows/ci.yml/badge.svg)](https://github.com/sofiagoszko/proyecto-node/actions/workflows/ci.yml)
+
 API REST con Express y Firebase Firestore para gestión de productos con autenticación JWT.
 
 ---
@@ -12,7 +14,12 @@ proyecto-node/
 ├── .env.example
 ├── firestore.rules
 ├── package.json
+├── tests/
+│   ├── helpers/
+│   ├── integration/
+│   └── unit/
 └── src/
+    ├── app.js
     ├── config/
     │   ├── constants.js
     │   ├── env.js
@@ -105,6 +112,22 @@ npm run make-admin usuario@email.com
 ```
 
 La API queda disponible en `http://localhost:3000`.
+
+---
+
+## Tests y calidad
+
+```bash
+npm test                  # Todos los tests
+npm run test:unit         # Solo unitarios
+npm run test:integration  # Solo integración (HTTP)
+npm run lint              # ESLint
+npm run format            # Prettier
+```
+
+Los tests usan una base en memoria: no necesitan credenciales ni tocan Firestore. Esa base ejecuta las transacciones de a una, por lo que no reproduce los conflictos entre transacciones simultáneas de Firestore.
+
+GitHub Actions corre lint, formato y tests en cada push a `main` y en cada pull request.
 
 ---
 
